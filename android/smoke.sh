@@ -12,4 +12,6 @@ adb shell pidof org.phepolink.app
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
 adb shell cat /sdcard/ui.xml > ui.xml || true
 if adb logcat -d | grep -E "FATAL EXCEPTION|chromium.*(Uncaught|ERR_)"; then echo "The app reported an error"; exit 1; fi
-grep -o "Create free profile" ui.xml | head -1
+# A small copy of the picture goes in the log, so the result can be checked there
+convert screens/home.png -resize 400x -quality 60 small.jpg
+echo "PICTURE-START"; base64 -w 180 small.jpg; echo "PICTURE-END"
