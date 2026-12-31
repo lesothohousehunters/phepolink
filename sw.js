@@ -1,5 +1,5 @@
 // Works offline: serves the saved copy at once and refreshes it in the background.
-const CACHE='phepolink-v4';
+const CACHE='phepolink-v5';
 const FILES=['./', 'index.html', 'app.js', 'data.js', 'manifest.webmanifest', 'bed-s.webp', 'bed.webp', 'carrots-s.webp', 'carrots.webp', 'chard-s.webp', 'chard.webp', 'farmer-s.webp', 'farmer.webp', 'garden-s.webp', 'garden-w.webp', 'garden.webp', 'jars-s.webp', 'logo.webp', 'process-s.webp', 'process-w.webp', 'process.webp', 'sack-s.webp', 'sack.webp', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('phepolink-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
